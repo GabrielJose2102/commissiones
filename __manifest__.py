@@ -1,0 +1,28 @@
+{
+    'name': 'Liquidación de Comisiones',
+    'version': '18.0.1.0.0',
+    'category': 'Sales',
+   'summary': 'Cálculo y pago de comisiones a vendedores basado en cobranza ',
+    'author': 'Help-Des, C.A',
+    'depends': ['base', 'sale', 'account', 'mail'],
+    'data': [
+         'security/commission_security.xml',
+         'security/ir.model.access.csv',
+         'data/commission_sequence.xml',
+         'data/commission_settlement_group_sequence.xml',
+         'views/account_move_custom_view.xml',
+         'views/commission_conf_views.xml',
+         'views/res_partner_views.xml',
+         'views/commission_settlement_views.xml',
+         'views/product_views.xml',
+         'views/commission_settlement_group_views.xml',
+         'views/commission_settlement_inherit.xml',
+         'views/account_payment_wizard_views.xml',
+         'views/commission_menus.xml',
+         'reports/commission_report.xml',
+         'views/commission_report_templates.xml'
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

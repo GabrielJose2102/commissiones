@@ -1,0 +1,55 @@
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_commission_rule_tree" model="ir.ui.view">
+        <field name="name">commission.rule.list</field>
+        <field name="model">commission.rule</field>
+        <field name="arch" type="xml">
+            <list string="Reglas de Comisión">
+                <field name="name"/>
+                <field name="calculation_method"/>
+                <field name="base_percentage"/>
+                <field name="tier1_days" optional="hide"/>
+                <field name="tier2_days" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_commission_rule_form" model="ir.ui.view">
+        <field name="name">commission.rule.form</field>
+        <field name="model">commission.rule</field>
+        <field name="arch" type="xml">
+            <form string="Regla de Comisión">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Ej: Vendedor Externo"/></h1>
+                    </div>
+                    <group>
+                        <field name="calculation_method"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group string="Configuración por Regla de Vendedor" invisible="calculation_method != 'salesperson_rule'">
+                        <group>
+                            <field name="base_percentage"/>
+                        </group>
+                        <group string="Penalizaciones por Retraso">
+                            <field name="tier1_days"/>
+                            <field name="tier1_percentage"/>
+                            <field name="tier2_days"/>
+                            <field name="tier2_percentage"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_commission_rule" model="ir.actions.act_window">
+        <field name="name">Reglas de Comisión</field>
+        <field name="res_model">commission.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

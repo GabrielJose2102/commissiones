@@ -1,0 +1,111 @@
+<odoo>
+    <!-- Plantilla de Detalle -->
+    <template id="report_commission_detail">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Liquidación de Comisiones: <span t-field="o.name"/></h2>
+                        <div class="row mt32 mb32">
+                            <div class="col-auto mw-100 mb-2">
+                                <strong>Vendedor:</strong>
+                                <p class="m-0" t-field="o.user_id"/>
+                            </div>
+                            <div class="col-auto mw-100 mb-2">
+                                <strong>Periodo:</strong>
+                                <p class="m-0" t-field="o.period_name"/>
+                            </div>
+                            <div class="col-auto mw-100 mb-2">
+                                <strong>Rango:</strong>
+                                <p class="m-0"><span t-field="o.date_start"/> - <span t-field="o.date_end"/></p>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Factura</th>
+                                    <th>Fecha</th>
+                                    <th>Vencimiento</th>
+                                    <th class="text-end">Antigüedad</th>
+                                    <th class="text-end">Base Com.</th>
+                                    <th class="text-end">%</th>
+                                    <th class="text-end">Comisión</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.partner_id.name"/></td>
+                                    <td><span t-field="line.move_name"/></td>
+                                    <td><span t-field="line.date_invoice"/></td>
+                                    <td><span t-field="line.date_due"/></td>
+                                    <td class="text-end"><span t-field="line.days_aging"/></td>
+                                    <td class="text-end"><span t-field="line.amount_base"/></td>
+                                    <td class="text-end"><span t-field="line.commission_pct"/>%</td>
+                                    <td class="text-end"><span t-field="line.amount_commission"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="clearfix">
+                            <div id="total" class="row">
+                                <div class="col-4 ms-auto">
+                                    <table class="table table-sm table-borderless">
+                                        <tr class="border-black o_total">
+                                            <td><strong>Total Comisión</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.total_commission"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Plantilla de Resumen -->
+    <template id="report_commission_summary">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Resumen de Comisiones</h2>
+                    <table class="table table-sm o_main_table mt-4">
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Vendedor</th>
+                                <th>Periodo</th>
+                                <th>Estado</th>
+                                <th class="text-end">Total Comisión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="grand_total" t-value="0"/>
+                            <tr t-foreach="docs" t-as="o">
+                                <td><span t-field="o.name"/></td>
+                                <td><span t-field="o.user_id"/></td>
+                                <td><span t-field="o.period_name"/></td>
+                                <td><span t-field="o.state"/></td>
+                                <td class="text-end">
+                                    <span t-field="o.total_commission"/>
+                                    <t t-set="grand_total" t-value="grand_total + o.total_commission"/>
+                                </td>
+                            </tr>
+                            <tr class="border-black o_total">
+                                <td colspan="4" class="text-end"><strong>Total General</strong></td>
+                                <td class="text-end">
+                                    <span t-esc="grand_total" t-options='{"widget": "monetary", "display_currency": docs[0].currency_id}'/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

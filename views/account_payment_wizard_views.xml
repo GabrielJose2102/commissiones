@@ -1,0 +1,30 @@
+<odoo>
+    <record id="view_commission_payment_wizard_form" model="ir.ui.view">
+        <field name="name">commission.payment.wizard.form</field>
+        <field name="model">commission.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Pago de Comisión">
+                <group>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="settlement_id" invisible="1"/>
+                        <field name="group_settlement_id" invisible="1"/>
+                        <field name="partner_id" />  <!-- invisible="not group_settlement_id" required="group_settlement_id != False" -->
+                        <field name="journal_id"/>
+                        <field name="payment_date"/>
+                    </group>
+                    <group>
+                        <field name="currency_id" readonly="1"/>
+                        <field name="amount" widget="float"/>
+                        <field name="exchange_rate" readonly="1"/>
+                        <field name="converted_amount" readonly="1" widget="monetary"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_create_payment" string="Crear Pago" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

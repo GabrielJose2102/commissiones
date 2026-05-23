@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_commission_settlement_form_inherit_buttons" model="ir.ui.view">
+        <field name="name">commission.settlement.form.inherit.buttons</field>
+        <field name="model">commission.settlement</field>
+        <field name="inherit_id" ref="view_commission_settlement_form"/>
+        <field name="arch" type="xml">
+            <!-- Agregar campo payment_state necesario para condiciones de visibilidad -->
+            <xpath expr="//field[@name='payment_id']" position="after">
+                <field name="payment_state" invisible="1"/>
+            </xpath>
+
+            <!-- Reemplazar header para reorganizar botones y evitar duplicados -->
+            <xpath expr="//header" position="replace">
+                <header>
+                    <!-- Botón Generar/Actualizar: Visible en Borrador -->
+                    <button name="action_generate_commissions" string="Generar/Actualizar" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+                    
+                    <!-- Botón Confirmar: Visible en Borrador -->
+                    <button name="action_approve" string="Confirmar" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    
+                    <!-- Botón Cancelar: Visible en Borrador -->
+                    <button name="action_cancel" string="Cancelar" type="object" invisible="state != 'draft'"/>
+                    
+                    <!-- Botón Pagar: Visible solo en Confirmado -->
+                    <button name="action_open_payment_wizard" string="Registrar Pago" type="object" class="btn-primary" invisible="state != 'posted' or (payment_id and payment_state != 'canceled')"/>
+                    
+                    <!-- Botón Restablecer: Visible en Confirmado o (Pagado y Cancelado) -->
+                    <button name="action_draft" string="Restablecer a Borrador" type="object" invisible="state == 'draft' or (payment_id and payment_state not in ('canceled', 'draft'))"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted,paid,cancel"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

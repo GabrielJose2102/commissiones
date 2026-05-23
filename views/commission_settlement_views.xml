@@ -1,0 +1,104 @@
+<odoo>
+    <!-- Vista Formulario -->
+    <record id="view_commission_settlement_form" model="ir.ui.view">
+        <field name="name">commission.settlement.form</field>
+        <field name="model">commission.settlement</field>
+        <field name="arch" type="xml">
+            <form string="Liquidación de Comisiones">
+                <header>
+                    <button name="action_generate_commissions" string="Generar Comisiones" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_open_payment_wizard" string="Generar Pago" type="object" class="btn-primary" invisible="state != 'posted'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="state != 'draft'"/>
+                            <field name="period_name" placeholder="Ej: 202602-1"/>
+                        </group>
+                        <group>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state != 'draft'"/>
+                            <field name="confirmation_date"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="payment_id" invisible="not payment_id"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Detalle de Facturas">
+                            <field name="line_ids" readonly="state == 'paid'" context="{'parent_state': state}">
+                                <list editable="bottom" create="0" delete="context.get('parent_state') == 'draft'">
+                                    <field name="currency_id" column_invisible="True"/>
+
+                                    <field name="partner_vat" readonly="1"/>
+                                    <field name="partner_id" readonly="1"/>
+                                    
+                                    <field name="move_name" readonly="1"/>
+                                    <button name="action_view_invoice" type="object" icon="fa-list-alt" title="Ver Factura"/>
+                                    
+                                    <field name="date_invoice" readonly="1"/>
+                                    <field name="date_due" readonly="1"/>
+                                    <field name="days_late_calc" readonly="1"/>
+                                    
+                                    <field name="amount_total" readonly="1" sum="Total Documentos"/>
+                                    
+                                    <field name="amount_cn" readonly="1" string="Desc. NC" sum="Total NC"/>
+                                    <button name="action_view_cns" type="object" icon="fa-undo" title="Ver Notas de Crédito" invisible="amount_cn == 0"/>
+
+                                    <field name="amount_base" readonly="1" sum="Total Base"/>
+                                    
+                                    <field name="last_payment_ref" readonly="1"/>
+                                    <button name="action_view_payment" type="object" icon="fa-money" title="Ver Pago" invisible="not last_payment_ref"/>
+                                    
+                                    <field name="last_payment_date" readonly="1"/>
+                                    <field name="commission_pct"/>
+                                    
+                                    <field name="amount_commission" sum="Total Comisión" readonly="1" force_save="1"/>
+                                    
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_commission" widget="monetary"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Lista -->
+    <record id="view_commission_settlement_tree" model="ir.ui.view">
+        <field name="name">commission.settlement.list</field>
+        <field name="model">commission.settlement</field>
+        <field name="arch" type="xml">
+            <list string="Comisiones" delete="state == 'draft'">
+                <field name="currency_id" column_invisible="True"/>
+                
+                <field name="name"/>
+                <field name="period_name"/>
+                <field name="user_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                
+                <field name="total_commission" sum="Total Comisiones"/>
+                
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="action_commission_settlement" model="ir.actions.act_window">
+        <field name="name">Liquidación de Comisiones</field>
+        <field name="res_model">commission.settlement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

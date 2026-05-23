@@ -1,0 +1,32 @@
+<odoo>
+    <!-- Menú Raíz -->
+    <menuitem id="menu_commission_root"
+              name="Comisiones" 
+              sequence="10"
+              web_icon="Comisiones,static/description/icon.png"/>
+
+    <!-- Menú Liquidaciones -->
+    <menuitem id="menu_commission_settlement"
+              name="Liquidaciones"
+              parent="menu_commission_root"
+              action="action_commission_settlement"
+              sequence="10"/>
+
+    <menuitem id="menu_commission_settlement_group"
+              name="Grupos de Liquidaciones"
+              parent="menu_commission_root"
+              action="action_commission_settlement_group"
+              sequence="20"/>
+
+    <!-- Menú Configuración -->
+    <menuitem id="menu_commission_config"
+              name="Configuración"
+              parent="menu_commission_root"
+              sequence="100"/>
+
+    <menuitem id="menu_commission_rule"
+              name="Reglas de Comisión"
+              parent="menu_commission_config"
+              action="action_commission_rule"
+              sequence="10"/>
+</odoo>

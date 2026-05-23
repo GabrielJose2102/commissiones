@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="commission_rule_multi_company_rule" model="ir.rule">
+            <field name="name">Regla de Comisión multi-compañía</field>
+            <field name="model_id" ref="model_commission_rule"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="commission_settlement_multi_company_rule" model="ir.rule">
+            <field name="name">Liquidación de Comisión multi-compañía</field>
+            <field name="model_id" ref="model_commission_settlement"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_commission_settlement_group_multi_company" model="ir.rule">
+            <field name="name">Comisiones: Multi-company</field>
+            <field name="model_id" ref="model_commission_settlement_group"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+    </data>
+</odoo>

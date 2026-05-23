@@ -1,0 +1,17 @@
+<odoo>
+    <!-- Vista para Usuarios (Vendedores) -->
+    <record id="view_users_form_commission" model="ir.ui.view">
+        <field name="name">res.users.form.commission</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Comisiones" name="commissions">
+                    <group>
+                        <field name="commission_rule_id"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

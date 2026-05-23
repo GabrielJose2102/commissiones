@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_commission_settlement,commission.settlement,model_commission_settlement,base.group_user,1,1,1,1
+access_commission_settlement_line,commission.settlement.line,model_commission_settlement_line,base.group_user,1,1,1,1
+access_commission_payment_wizard,commission.payment.wizard,model_commission_payment_wizard,base.group_user,1,1,1,1
+access_commission_rule,commission.rule,model_commission_rule,base.group_user,1,1,1,1
+access_commission_settlement_group,commission.settlement.group,model_commission_settlement_group,base.group_user,1,1,1,1
+access_commission_settlement_group_line,commission.settlement.group.line,model_commission_settlement_group_line,base.group_user,1,1,1,1

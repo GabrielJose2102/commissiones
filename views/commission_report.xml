@@ -1,0 +1,23 @@
+<odoo>
+    <record id="action_report_commission_detail" model="ir.actions.report">
+        <field name="name">Detalle de Liquidación</field>
+        <field name="model">commission.settlement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Comisiones.report_commission_detail</field>
+        <field name="report_file">Comisiones.report_commission_detail</field>
+        <field name="print_report_name">'Detalle - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_commission_settlement"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_commission_summary" model="ir.actions.report">
+        <field name="name">Resumen de Liquidaciones</field>
+        <field name="model">commission.settlement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Comisiones.report_commission_summary</field>
+        <field name="report_file">Comisiones.report_commission_summary</field>
+        <field name="print_report_name">'Resumen Comisiones'</field>
+        <field name="binding_model_id" ref="model_commission_settlement"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
